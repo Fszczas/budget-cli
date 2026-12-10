@@ -4,8 +4,8 @@ const BUDGET_PATH = 'budget.json';
 
 export function loadBudget(){
 	try {
-		const budgetFile = readFileSync(BUDGET_PATH, 'utf-8');
-		if(budgetFile === '') return [];
+		const budgetFile = readFileSync(BUDGET_PATH, 'utf-8').trim();
+		if(budgetFile.length < 1) return [];
 		return JSON.parse(budgetFile);
 	} catch (error) {
 		if(error.code === "ENOENT"){
