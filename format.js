@@ -1,3 +1,5 @@
+import { NotFoundError } from "./errors.js";
+
 export function formatAmount(cents){
 	return (cents / 100).toFixed(2);
 }
@@ -11,4 +13,14 @@ export function formatSummary(summary){
 	}
 
 	return result + `${"Total:".padEnd(10)} ${formatAmount(summary.total).padStart(8)}`;
+}
+
+export function formatList(list){
+	if(list.length === 0) return "No expenses found";
+
+	let result = ``;
+	for(let {id, date, category, amount, description} of list){
+		result += `#${id}: ${date} ${category} ${formatAmount(amount)} ${description}\n`;
+	}
+	return result.trimEnd();
 }
